@@ -315,33 +315,33 @@ function Index() {
 
             <div className="header-actions">
               <div className="header-socials" aria-label="Social media">
-                <span className="header-social-icon" role="img" aria-label="TikTok">
+                <a className="header-social-icon" href="#" aria-label="TikTok">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M15 3v11.2a4.2 4.2 0 1 1-3-4V6.8c2.7 2.4 4.7 2.6 7 2.7V6.2c-1.7-.2-3-1.2-3.5-3.2H15Z" />
                   </svg>
-                </span>
-                <span className="header-social-icon" role="img" aria-label="Instagram">
+                </a>
+                <a className="header-social-icon" href="#" aria-label="Instagram">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="5" />
                     <circle cx="12" cy="12" r="4" />
                     <circle cx="17.5" cy="6.5" r=".75" />
                   </svg>
-                </span>
-                <span className="header-social-icon" role="img" aria-label="Facebook">
+                </a>
+                <a className="header-social-icon" href="#" aria-label="Facebook">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6h1.7V4.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V11H7v3h2.6v8h3.9Z" />
                   </svg>
-                </span>
-                <span className="header-social-icon" role="img" aria-label="X">
+                </a>
+                <a className="header-social-icon" href="#" aria-label="X">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M18.9 1.2h3.7l-8.1 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5Z" />
                   </svg>
-                </span>
-                <span className="header-social-icon" role="img" aria-label="Twitter">
+                </a>
+                <a className="header-social-icon" href="#" aria-label="Twitter">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M23.95 4.57a10 10 0 0 1-2.83.78 4.94 4.94 0 0 0 2.17-2.72 9.9 9.9 0 0 1-3.13 1.2 4.92 4.92 0 0 0-8.39 4.48A13.98 13.98 0 0 1 1.64 3.16a4.92 4.92 0 0 0 1.52 6.57 4.9 4.9 0 0 1-2.23-.62v.06a4.93 4.93 0 0 0 3.95 4.83 4.9 4.9 0 0 1-2.22.08 4.94 4.94 0 0 0 4.6 3.42A9.88 9.88 0 0 1 0 19.54a13.94 13.94 0 0 0 7.55 2.21c9.05 0 14-7.5 14-14v-.64a10 10 0 0 0 2.4-2.54Z" />
                   </svg>
-                </span>
+                </a>
               </div>
               <a
                 className="header-whatsapp"

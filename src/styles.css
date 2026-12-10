@@ -320,6 +320,22 @@
   border-radius: 50%;
   background: #fffaff;
   color: #611558;
+  text-decoration: none;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.header-social-icon:hover {
+  border-color: #d91d8b;
+  background: #fff0f8;
+  color: #d51c87;
+}
+
+.header-social-icon:focus-visible {
+  outline: 2px solid #cb2188;
+  outline-offset: 3px;
 }
 
 .header-social-icon svg {
