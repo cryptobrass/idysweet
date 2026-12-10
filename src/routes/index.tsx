@@ -3,23 +3,32 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
+  Heart,
   MapPin,
   Menu,
   MessageCircle,
   Phone,
   ShoppingBag,
-  Sparkles,
+  Truck,
   X,
 } from "lucide-react";
 
-import accessoriesImage from "../assets/idysweet-accessories.webp.asset.json";
-import clothingImage from "../assets/idysweet-clothing.webp.asset.json";
-import footwearImage from "../assets/idysweet-footwear.webp.asset.json";
-import handbagImage from "../assets/idysweet-handbag.webp.asset.json";
-import heroImage from "../assets/idysweet-editorial-hero.webp.asset.json";
-import logoImage from "../assets/idysweet-logo.jpg.asset.json";
+import { OrderChat } from "../components/OrderChat";
+import logoImage from "../assets/idysweet.jpg";
+
+const accessoriesImage = "/images/accessories.jpg";
+const heroImage = "/images/idysweet-home-hero.webp";
+const shoeCategoryImage = "/images/idysweet-category-shoes.webp";
+const handbagCategoryImage = "/images/idysweet-category-handbags.webp";
+const ladiesCategoryImage = "/images/idysweet-category-ladies.webp";
+const kidsCategoryImage = "/images/idysweet-category-kids.webp";
 
 const whatsappNumber = "2348038667272";
+const boutiqueAddress = "72 Oron Road, Before the Roundabout, Uyo, Akwa Ibom State, Nigeria";
+const boutiqueCoordinates = "5.0299352,7.9341357";
+const boutiqueMapQuery = encodeURIComponent(boutiqueCoordinates);
+const boutiqueMapEmbedUrl = `https://maps.google.com/maps?q=${boutiqueMapQuery}&z=17&output=embed`;
+const boutiqueDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${boutiqueMapQuery}`;
 const whatsappLink = (message: string) =>
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
@@ -37,56 +46,68 @@ const products = [
     category: "Bags",
     name: "The Signature Structured Tote",
     price: "₦32,500",
-    image: handbagImage.url,
-    alt: "Warm cognac structured handbag with gold-tone hardware on a limestone plinth",
+    image: handbagCategoryImage,
+    alt: "Pink handbag with gold chain detail",
   },
   {
     category: "Clothing",
     name: "The Soft Muse Midi Dress",
     price: "₦24,500",
-    image: clothingImage.url,
-    alt: "Model in a flowing taupe midi dress in a sunlit cream studio",
+    image: ladiesCategoryImage,
+    alt: "Nigerian woman wearing a fashionable plum outfit",
   },
   {
     category: "Shoes & sneakers",
-    name: "Everyday Elevated Sneakers",
+    name: "Everyday Elevated Heels",
     price: "₦34,000",
-    image: footwearImage.url,
-    alt: "Cream and sand sneakers styled on warm stone steps",
+    image: shoeCategoryImage,
+    alt: "Pink heels styled on a display stand",
   },
   {
     category: "Accessories",
     name: "The Golden Hour Accessories Edit",
     price: "₦15,500",
-    image: accessoriesImage.url,
-    alt: "Sunglasses, gold-tone jewellery and a slim watch on pale limestone",
+    image: accessoriesImage,
+    alt: "Delicate layered necklaces worn against a white blouse",
   },
 ];
 
 const collections = [
   {
     number: "01",
-    title: "Bags with presence",
-    image: handbagImage.url,
-    alt: "A sculptural cognac handbag in a warm neutral setting",
+    anchorId: "collection-shoes",
+    title: "Shoes",
+    subtitle: "Step out in style",
+    action: "Shop shoes",
+    image: shoeCategoryImage,
+    alt: "Pink heels styled on a display stand",
   },
   {
     number: "02",
-    title: "The dress edit",
-    image: clothingImage.url,
-    alt: "A taupe midi dress styled for an elegant everyday look",
+    anchorId: "collection-handbags",
+    title: "Handbags",
+    subtitle: "Carry a little elegance",
+    action: "Shop bags",
+    image: handbagCategoryImage,
+    alt: "Pink handbag with gold chain detail",
   },
   {
     number: "03",
-    title: "Shoes for every step",
-    image: footwearImage.url,
-    alt: "Polished cream sneakers with subtle gold accents",
+    anchorId: "collection-ladies",
+    title: "Ladies clothes",
+    subtitle: "Dress to impress",
+    action: "Shop clothes",
+    image: ladiesCategoryImage,
+    alt: "Nigerian woman wearing a fashionable plum outfit",
   },
   {
     number: "04",
-    title: "Finishing touches",
-    image: accessoriesImage.url,
-    alt: "Sunglasses, delicate jewellery and a gold-tone watch",
+    anchorId: "collection-kids",
+    title: "Kids clothes",
+    subtitle: "Little looks, big smiles",
+    action: "Shop kids",
+    image: kidsCategoryImage,
+    alt: "Nigerian children wearing colourful outfits",
   },
 ];
 
@@ -113,8 +134,7 @@ const questions = [
   },
   {
     question: "Can I call or WhatsApp before visiting?",
-    answer:
-      "Absolutely. Call 08038667272 or send us a WhatsApp message before you make the trip.",
+    answer: "Absolutely. Call 08038667272 or send us a WhatsApp message before you make the trip.",
   },
 ];
 
@@ -130,8 +150,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Idysweet Tees & More | Slay on a Budget" },
       {
         property: "og:description",
-        content:
-          "Find your next favourite look at Idysweet Tees & More in Uyo, Akwa Ibom State.",
+        content: "Find your next favourite look at Idysweet Tees & More in Uyo, Akwa Ibom State.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -147,24 +166,19 @@ function Index() {
     <div className="site-shell">
       <header className="site-header">
         <div className="announcement-bar">
-          <Sparkles aria-hidden="true" size={14} strokeWidth={1.6} />
-          <span>Uyo’s home for style that feels like you</span>
+          <Truck aria-hidden="true" size={16} strokeWidth={1.7} />
+          <span>Fresh looks, lovely prices, all in one place</span>
           <span className="announcement-bar__dot" aria-hidden="true">
-            ·
+            |
           </span>
-          <a href="#collections">Discover the edit</a>
+          <a href="#collections">Shop smart. Dress better.</a>
+          <Heart aria-hidden="true" size={14} fill="currentColor" />
         </div>
 
         <div className="navigation-wrap">
           <div className="navigation-inner">
             <a className="brand-lockup" href="#home" aria-label="Idysweet Tees & More, home">
-              <img
-                className="brand-lockup__mark"
-                src={logoImage.url}
-                alt=""
-                width={64}
-                height={64}
-              />
+              <img className="brand-lockup__mark" src={logoImage} alt="" width={64} height={64} />
               <span className="brand-lockup__wordmark">
                 <span>Idysweet</span>
                 <small>TEES &amp; MORE</small>
@@ -179,7 +193,11 @@ function Index() {
               aria-controls="primary-navigation"
               onClick={() => setMenuOpen((open) => !open)}
             >
-              {menuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+              {menuOpen ? (
+                <X aria-hidden="true" size={22} />
+              ) : (
+                <Menu aria-hidden="true" size={22} />
+              )}
             </button>
 
             <nav
@@ -188,18 +206,15 @@ function Index() {
               aria-label="Primary navigation"
             >
               {navigation.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                >
+                <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)}>
                   {item.label}
                 </a>
               ))}
             </nav>
 
             <a className="nav-contact-link" href="#contact">
-              Visit the boutique <ArrowUpRight aria-hidden="true" size={15} />
+              <ShoppingBag aria-hidden="true" size={16} />
+              Visit the boutique <ArrowRight aria-hidden="true" size={15} />
             </a>
           </div>
         </div>
@@ -209,7 +224,7 @@ function Index() {
         <section className="hero" id="home" aria-labelledby="hero-title">
           <img
             className="hero__image"
-            src={heroImage.url}
+            src={heroImage}
             alt=""
             fetchPriority="high"
             width={1792}
@@ -218,19 +233,19 @@ function Index() {
           <div className="hero__inner page-container">
             <div className="hero__copy">
               <p className="hero__eyebrow">
-                <span aria-hidden="true" /> ...Slay on a Budget
+                <span aria-hidden="true" /> A little style goes a long way
               </p>
               <h1 id="hero-title">
-                A little luxury,
-                <br className="desktop-break" /> a lot of you.
+                <span className="hero__script">Style.</span>
+                <span className="hero__headline">Fashion for Every You</span>
               </h1>
               <p className="hero__description">
-                Your style, your way. Discover the finishing touches that make an ordinary day
-                feel unforgettable—without stretching your budget.
+                Trendy outfits, stylish accessories and more... because you deserve the best.
               </p>
               <div className="hero__actions">
                 <a className="button button--primary" href="#shop">
-                  Shop now <ArrowRight aria-hidden="true" size={17} />
+                  <ShoppingBag aria-hidden="true" size={17} /> Shop now{" "}
+                  <ArrowRight aria-hidden="true" size={17} />
                 </a>
                 <a className="text-link" href="#collections">
                   Explore collections <ArrowUpRight aria-hidden="true" size={16} />
@@ -242,19 +257,55 @@ function Index() {
               </div>
             </div>
             <a className="hero__photo-note" href="#shop" aria-label="Browse the featured styles">
-              <span>THE STYLE EDIT</span>
+              <span>
+                Look good,
+                <br />
+                feel great!
+              </span>
               <ArrowUpRight aria-hidden="true" size={17} />
             </a>
           </div>
         </section>
 
-        <section className="brand-promises" aria-label="Idysweet boutique highlights">
-          <div className="brand-promises__inner page-container">
-            <p><Sparkles aria-hidden="true" size={16} /> Style for every day</p>
-            <span className="brand-promises__divider" aria-hidden="true" />
-            <p>Beautiful finds, friendlier prices</p>
-            <span className="brand-promises__divider" aria-hidden="true" />
-            <p>Rooted in Uyo, made for you</p>
+        <section
+          className="section collections-section"
+          id="collections"
+          aria-labelledby="collections-title"
+        >
+          <div className="page-container">
+            <div className="section-heading section-heading--center">
+              <p className="section-eyebrow">A LITTLE SOMETHING FOR EVERYONE</p>
+              <h2 id="collections-title">
+                Find your <em>feel-good look.</em>
+              </h2>
+            </div>
+
+            <div className="collections-grid">
+              {collections.map((collection) => (
+                <a
+                  className="collection-card collection-card--category"
+                  href="#shop"
+                  id={collection.anchorId}
+                  key={collection.number}
+                >
+                  <img
+                    src={collection.image}
+                    alt={collection.alt}
+                    width={1472}
+                    height={1104}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="collection-card__copy">
+                    <span className="collection-card__title">{collection.title}</span>
+                    <span className="collection-card__subtitle">{collection.subtitle}</span>
+                    <span className="collection-card__shop">
+                      {collection.action} <ArrowRight aria-hidden="true" size={14} />
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -263,7 +314,9 @@ function Index() {
             <div className="section-heading section-heading--shop">
               <div>
                 <p className="section-eyebrow">A FEW FAVOURITES</p>
-                <h2 id="shop-title">Find your next <em>favourite.</em></h2>
+                <h2 id="shop-title">
+                  Our best <em>sellers.</em>
+                </h2>
                 <p className="section-intro">
                   Little details, big outfit energy. Start with a few of our favourite looks.
                 </p>
@@ -307,7 +360,9 @@ function Index() {
                       <span className="product-card__price">{product.price}</span>
                       <a
                         className="product-card__enquire"
-                        href={whatsappLink(`Hello Idysweet, I’d love to ask about ${product.name}.`)}
+                        href={whatsappLink(
+                          `Hello Idysweet, I’d love to ask about ${product.name}.`,
+                        )}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Ask on WhatsApp about ${product.name} (${product.price} suggested)`}
@@ -322,51 +377,13 @@ function Index() {
           </div>
         </section>
 
-        <section
-          className="section collections-section"
-          id="collections"
-          aria-labelledby="collections-title"
-        >
-          <div className="page-container">
-            <div className="section-heading section-heading--center">
-              <p className="section-eyebrow">MADE FOR YOUR MOMENTS</p>
-              <h2 id="collections-title">A collection for <em>every mood.</em></h2>
-              <p className="section-intro">
-                From your everyday go-to to the little something that changes the whole look.
-              </p>
-            </div>
-
-            <div className="collections-grid">
-              {collections.map((collection) => (
-                <a className="collection-card" href="#shop" key={collection.number}>
-                  <img
-                    src={collection.image}
-                    alt={collection.alt}
-                    width={1472}
-                    height={1104}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="collection-card__number">{collection.number}</span>
-                  <span className="collection-card__caption">
-                    <span>{collection.title}</span>
-                    <span className="collection-card__arrow">
-                      <ArrowUpRight aria-hidden="true" size={18} />
-                    </span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="section about-section" id="about" aria-labelledby="about-title">
           <div className="about-layout page-container">
             <div className="about-photo-wrap">
               <img
                 className="about-photo"
-                src={clothingImage.url}
-                alt="A model in a softly tailored taupe dress, surrounded by warm sunlight"
+                src={heroImage}
+                alt="Three Nigerian women modelling colourful modern outfits"
                 width={1472}
                 height={1104}
                 loading="lazy"
@@ -374,21 +391,25 @@ function Index() {
               />
               <div className="about-photo-note">
                 <span className="about-photo-note__mark">I.</span>
-                <span>Everyday style,<br />with a little extra.</span>
+                <span>
+                  Everyday style,
+                  <br />
+                  with a little extra.
+                </span>
               </div>
             </div>
 
             <div className="about-copy">
               <p className="section-eyebrow">A NOTE FROM IDYSWEET</p>
-              <h2 id="about-title">Style should feel like a treat, <em>not a splurge.</em></h2>
+              <h2 id="about-title">
+                Style should feel like a treat, <em>not a splurge.</em>
+              </h2>
               <p>
                 At Idysweet Tees &amp; More, we believe everyone deserves to feel good in what they
                 wear. We bring together stylish bags, clothing, shoes and accessories that make
                 getting dressed feel a little more special—and a lot more accessible.
               </p>
-              <p>
-                Come as you are, find what feels like you, and leave ready to slay on a budget.
-              </p>
+              <p>Come as you are, find what feels like you, and leave ready to slay on a budget.</p>
               <a className="button button--outline" href="#contact">
                 Come say hello <ArrowRight aria-hidden="true" size={17} />
               </a>
@@ -404,7 +425,9 @@ function Index() {
           <div className="contact-section__inner page-container">
             <div className="contact-copy">
               <p className="section-eyebrow section-eyebrow--light">YOUR NEXT LOOK IS WAITING</p>
-              <h2 id="contact-title">Let’s make it <em>your style.</em></h2>
+              <h2 id="contact-title">
+                Let’s make it <em>your style.</em>
+              </h2>
               <p className="contact-copy__intro">
                 Have a question, spotted a favourite, or want to visit? We’d love to hear from you.
               </p>
@@ -425,17 +448,21 @@ function Index() {
 
             <div className="contact-details">
               <div className="contact-detail">
-                <span className="contact-detail__icon"><MapPin aria-hidden="true" size={19} /></span>
+                <span className="contact-detail__icon">
+                  <MapPin aria-hidden="true" size={19} />
+                </span>
                 <div>
                   <p className="contact-detail__label">COME FIND US</p>
                   <address>
-                    72 Oron Road,<br />
-                    Before the Roundabout,<br />
+                    72 Oron Road,
+                    <br />
+                    Before the Roundabout,
+                    <br />
                     Uyo, Akwa Ibom State, Nigeria
                   </address>
                   <a
                     className="contact-detail__map"
-                    href="https://maps.google.com/?q=72+Oron+Road%2C+Uyo%2C+Akwa+Ibom+State%2C+Nigeria"
+                    href={boutiqueDirectionsUrl}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -444,7 +471,9 @@ function Index() {
                 </div>
               </div>
               <div className="contact-detail">
-                <span className="contact-detail__icon"><Phone aria-hidden="true" size={18} /></span>
+                <span className="contact-detail__icon">
+                  <Phone aria-hidden="true" size={18} />
+                </span>
                 <div>
                   <p className="contact-detail__label">CALL OR WHATSAPP</p>
                   <a className="contact-detail__phone" href="tel:+2348038667272">
@@ -457,13 +486,60 @@ function Index() {
           </div>
         </section>
 
+        <section
+          className="section location-section"
+          id="location"
+          aria-labelledby="location-title"
+        >
+          <div className="location-layout page-container">
+            <div className="location-copy">
+              <p className="section-eyebrow">A LITTLE HELLO IN PERSON</p>
+              <h2 id="location-title">Come Visit Our Boutique</h2>
+              <p className="location-copy__intro">
+                We'd love to welcome you! Find us in the heart of Uyo.
+              </p>
+              <address>
+                72 Oron Road,
+                <br />
+                Before the Roundabout,
+                <br />
+                Uyo, Akwa Ibom State, Nigeria.
+              </address>
+              <a
+                className="location-directions"
+                href={boutiqueDirectionsUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get Directions <ArrowUpRight aria-hidden="true" size={15} />
+              </a>
+            </div>
+            <div className="location-map">
+              <iframe
+                title="Google Map for 72 Oron Road, Uyo"
+                src={boutiqueMapEmbedUrl}
+                loading="eager"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
+
         <section className="section faq-section" id="faq" aria-labelledby="faq-title">
           <div className="faq-layout page-container">
             <div className="faq-intro">
               <p className="section-eyebrow">THE LITTLE DETAILS</p>
-              <h2 id="faq-title">A few things <em>you might wonder.</em></h2>
+              <h2 id="faq-title">
+                A few things <em>you might wonder.</em>
+              </h2>
               <p>Still curious? Send us a message and we’ll be happy to help.</p>
-              <a className="text-link" href={whatsappLink("Hello Idysweet, I have a question.")} target="_blank" rel="noreferrer">
+              <a
+                className="text-link"
+                href={whatsappLink("Hello Idysweet, I have a question.")}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Ask us on WhatsApp <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             </div>
@@ -486,8 +562,19 @@ function Index() {
 
       <footer className="site-footer">
         <div className="site-footer__main page-container">
-          <a className="brand-lockup brand-lockup--footer" href="#home" aria-label="Idysweet Tees & More, back to top">
-            <img className="brand-lockup__mark" src={logoImage.url} alt="" width={64} height={64} loading="lazy" />
+          <a
+            className="brand-lockup brand-lockup--footer"
+            href="#home"
+            aria-label="Idysweet Tees & More, back to top"
+          >
+            <img
+              className="brand-lockup__mark"
+              src={logoImage}
+              alt=""
+              width={64}
+              height={64}
+              loading="lazy"
+            />
             <span className="brand-lockup__wordmark">
               <span>Idysweet</span>
               <small>TEES &amp; MORE</small>
@@ -496,7 +583,9 @@ function Index() {
           <p className="site-footer__tagline">...Slay on a Budget</p>
           <nav className="site-footer__nav" aria-label="Footer navigation">
             {navigation.map((item) => (
-              <a href={item.href} key={item.label}>{item.label}</a>
+              <a href={item.href} key={item.label}>
+                {item.label}
+              </a>
             ))}
           </nav>
         </div>
@@ -506,6 +595,7 @@ function Index() {
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>
+      <OrderChat />
     </div>
   );
 }
